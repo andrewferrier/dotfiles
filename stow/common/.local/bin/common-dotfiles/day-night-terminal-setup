@@ -30,9 +30,9 @@ if [[ -n "${SSH_CONNECTION}" ]]; then
         DOL_OUTPUT=$(dol)
 
         if [[ $DOL_OUTPUT == "dark" ]]; then
-            echo 'night' >"${STATE_FILE}"
+            echo 'night' >!"${STATE_FILE}"
         else
-            echo 'day' >"${STATE_FILE}"
+            echo 'day' >!"${STATE_FILE}"
         fi
     else
         if command -v kitten >/dev/null 2>&1; then
