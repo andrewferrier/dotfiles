@@ -30,12 +30,12 @@ if "${FILES}"; then
     FILESFLAG="-f"
     THEME="openfile"
     ROFI_PROMPT="[Enter] = open/edit file, Ctrl-[T]erminal for directory, Ctrl-lf file manage[R] for directory"
-    ROFI_KB_CUSTOM=("-kb-custom-1" "Ctrl+t" "-kb-custom-2" "Ctrl+r")
+    ROFI_KB_CUSTOM=("-kb-transpose-chars" '' "-kb-custom-1" "Ctrl+t" "-kb-custom-2" "Ctrl+r")
 else
     FILESFLAG="-d"
     THEME="opendir"
     ROFI_PROMPT="[Enter] = open directory in file manager, Ctrl-[T]ig"
-    ROFI_KB_CUSTOM=("-kb-custom-1" "Ctrl+t")
+    ROFI_KB_CUSTOM=("-kb-transpose-chars" '' "-kb-custom-1" "Ctrl+t")
 fi
 
 ROFI_OUTPUT=$("${HOME}/.local/bin/common-dotfiles/file-list" "$FILESFLAG" -p | rofi "${ROFI_KB_CUSTOM[@]}" -no-sort -theme "$THEME" -dmenu -i -p "${ROFI_PROMPT}") && ROFI_EXIT_CODE=$? || ROFI_EXIT_CODE=$?
