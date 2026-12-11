@@ -6,7 +6,7 @@ local opts = {
     transparent_mode = false,
     overrides = {
         DebugPrintLine = { link = "ErrorMsg" },
-        OilInfo = { link = "NonText" },
+        OilInfo = { link = "Dimmed" },
         SignColumn = { link = "LineNr" },
         ["@lsp.mod.readonly"] = { bold = true },
     },
@@ -15,10 +15,6 @@ local opts = {
         strings = false,
     },
 }
-
-if vim.fn.has("nvim-0.13") == 1 then
-    opts.overrides.OilInfo = { link = "Dimmed" }
-end
 
 require("gruvbox").setup(opts)
 

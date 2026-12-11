@@ -10,9 +10,6 @@ require("vim._core.ui2").enable({
 })
 
 vim.opt.messagesopt:append("history:10000")
-
-if vim.fn.has("nvim-0.13") == 1 then
-    vim.opt.messagesopt:append("timeout:2000")
-end
+vim.opt.messagesopt:append("timeout:2000")
 
 vim.keymap.set("n", "g<", ":messages<CR>", { silent = true })

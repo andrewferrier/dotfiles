@@ -16,10 +16,9 @@ vim.api.nvim_create_autocmd("TermClose", {
 })
 
 -- Set window navigation to work like in other windows
----@param lhs string
+---@param lhs string|table
 ---@param rhs string
 local map = function(lhs, rhs)
-    -- FIXME: Can be refactored for lhs to be a table in NeoVim 0.13+
     vim.keymap.set(
         "t",
         lhs,
@@ -32,15 +31,11 @@ map("<C-W>+", "<C-W>+")
 map("<C-W>-", "<C-W>-")
 map("<C-W>>", "<C-W>>")
 map("<C-W><", "<C-W><")
-map("<C-W><C-C>", ":close<CR>")
-map("<C-W><C-N>", ":new<CR>")
-map("<C-W><C-O>", ":only<CR>")
-map("<C-W><C-W>", "<C-W><C-W>")
+map({ "<C-W><C-C>", "<C-W>c" }, ":close<CR>")
+map({ "<C-W><C-N>", "<C-W>n" }, ":new<CR>")
+map({ "<C-W><C-O>", "<C-W>o" }, ":only<CR>")
+map({ "<C-W><C-W>", "<C-W>w" }, "<C-W><C-W>")
 map("<C-W><down>", "<C-W>j")
 map("<C-W><left>", "<C-W>h")
 map("<C-W><right>", "<C-W>l")
 map("<C-W><up>", "<C-W>k")
-map("<C-W>c", ":close<CR>")
-map("<C-W>n", ":new<CR>")
-map("<C-W>o", ":only<CR>")
-map("<C-W>w", "<C-W><C-W>")

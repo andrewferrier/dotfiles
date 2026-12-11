@@ -4,16 +4,13 @@ vim.opt.display:append("uhex")
 vim.opt.equalalways = false
 vim.opt.hidden = false
 vim.opt.scrolloff = 5
+vim.opt.shortmess:append("u")
 vim.opt.sidescrolloff = 15
 vim.opt.smoothscroll = true
 vim.opt.splitbelow = true
 vim.opt.splitkeep = "screen"
 vim.opt.splitright = true
 vim.opt.switchbuf = "useopen"
-
-if vim.fn.has("nvim-0.13") == 1 then
-    vim.opt.shortmess:append("u")
-end
 
 vim.opt.number = true
 vim.opt.relativenumber = true
