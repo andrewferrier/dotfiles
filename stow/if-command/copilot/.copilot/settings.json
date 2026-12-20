@@ -11,7 +11,8 @@
     "https://docs.factory.ai",
     "https://aider.chat",
     "https://api.github.com",
-    "https://nvim-mini.org"
+    "https://nvim-mini.org",
+    "https://developers.dreamhost.com"
   ],
   "model": "auto",
   "theme": "default",
