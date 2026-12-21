@@ -27,6 +27,7 @@ set shell bash
 # after quit
 cmd on-quit &{{
     $HOME/.config/lf/cleaner.sh
+    printf '\033]0;\007' > /dev/tty
 }}
 
 # See https://github.com/gokcehan/lf/wiki/Tips#dynamically-set-number-of-columns
