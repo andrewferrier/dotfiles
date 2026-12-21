@@ -5,6 +5,8 @@ alias dirdiff='diff --color --brief --recursive --side-by-side'
 alias docker-cleanup="docker container prune -f ; docker image prune -f ; docker volume prune -f ; docker network prune -f"
 alias docker-rmi-interactive="docker images | sed -E 's%([^[:space:]]+)[[:space:]]+([^[:space:]]+)[[:space:]]+([^[:space:]]+).*%\\1:\\2 \\3%g' | tail -n +2 | sort -r | fzf -d' ' -m --with-nth=1 | cut -d' ' -f2 | xargs -t docker image rm"
 alias docker-rm-volume-interactive='docker volume ls --format "{{.Name}}" | fzf --multi --prompt="Select volumes to delete: " | xargs -r docker volume rm'
+alias docksec-docker="docker run --rm -v '.:/github/workspace' -e INPUT_DOCKERFILE=Dockerfile -e INPUT_SCAN_ONLY=true -e INPUT_OUTPUT_DIR=/github/workspace/docksec-reports ghcr.io/owasp/docksec:latest"
+alias docksec-compose="docker run --rm -v '.:/github/workspace' -e INPUT_COMPOSE=docker-compose.yml -e INPUT_SCAN_ONLY=true -e INPUT_OUTPUT_DIR=/github/workspace/docksec-reports ghcr.io/owasp/docksec:latest"
 alias external-ip="curl -4 ifconfig.co"
 alias find-case-insensitive-clashes="find . | tr '[:upper:]' '[:lower:]' | LC_ALL=C sort | LC_ALL=C uniq -d"
 alias rm-broken-links='find . -xtype l | fzf -m | xargs rm'
