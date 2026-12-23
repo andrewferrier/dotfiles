@@ -12,7 +12,10 @@
     "https://aider.chat",
     "https://api.github.com",
     "https://nvim-mini.org",
-    "https://developers.dreamhost.com"
+    "https://developers.dreamhost.com",
+    "https://rustsec.org",
+    "https://docs.rs",
+    "https://crates.io"
   ],
   "model": "auto",
   "theme": "default",
