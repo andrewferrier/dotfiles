@@ -237,6 +237,18 @@ local macrorecording = function()
     return "🔴" .. reg .. " "
 end
 
+local multicursoractive = function()
+    local ns_id = vim.api.nvim_create_namespace("nvim.multicursor")
+    local cursors =
+        vim.api.nvim_buf_get_extmarks(0, ns_id, 0, -1, { limit = 1 })
+
+    if #cursors > 0 then
+        return "multic. "
+    else
+        return ""
+    end
+end
+
 function M.render()
     -- LHS - Filename & Filetype
     local sl = " %{v:lua.require('statusline').filename()}"
@@ -259,6 +271,7 @@ function M.render()
     sl = sl .. gitsigns()
     sl = sl .. searchcount()
     sl = sl .. macrorecording()
+    sl = sl .. multicursoractive()
 
     sl = sl .. SEPARATOR
 
