@@ -28,6 +28,7 @@ readonly EM_SPACE
 todo --porcelain list |
     "${SCRIPT_DIR}/todo-fzf-formatter" |
     fzf --preview "todo --porcelain show {1} | jq -r '.summary,.description'" \
+        --multi \
         --delimiter $EM_SPACE \
         --with-nth 2,3 \
         --ansi \
@@ -39,13 +40,13 @@ todo --porcelain list |
         --header "Ctrl-reLoad,Done,editrAw,todaY,tomorroW,Saturday,sUnday,mOnday,aFternoon,Evening,<enter (edit)>,<delete>" \
         --bind "ctrl-l:${RELOAD}" \
         --bind "ctrl-delete:execute-silent(todo-trash-item {1})+${RELOAD}" \
-        --bind "ctrl-d:execute-silent(todo done {1})+${RELOAD}" \
+        --bind "ctrl-d:execute-silent(for id in {+1}; do todo done \"\$id\"; done)+${RELOAD}" \
         --bind "enter:execute(todo edit {1})+${RELOAD}" \
         --bind "ctrl-a:execute(todo edit --raw {1})+${RELOAD}" \
-        --bind "ctrl-y:execute-silent(todo edit --due ${TODAY} {1})+${RELOAD}" \
-        --bind "ctrl-w:execute-silent(todo edit --due ${TOMORROW} {1})+${RELOAD}" \
-        --bind "ctrl-s:execute-silent(todo edit --due ${SATURDAY} {1})+${RELOAD}" \
-        --bind "ctrl-u:execute-silent(todo edit --due ${SUNDAY} {1})+${RELOAD}" \
-        --bind "ctrl-o:execute-silent(todo edit --due ${MONDAY} {1})+${RELOAD}" \
-        --bind "ctrl-f:execute-silent(todo edit --due ${TODAY_AFTERNOON} {1})+${RELOAD}" \
-        --bind "ctrl-e:execute-silent(todo edit --due ${TODAY_EVENING} {1})+${RELOAD}"
+        --bind "ctrl-y:execute-silent(for id in {+1}; do todo edit --due ${TODAY} \"\$id\"; done)+${RELOAD}" \
+        --bind "ctrl-w:execute-silent(for id in {+1}; do todo edit --due ${TOMORROW} \"\$id\"; done)+${RELOAD}" \
+        --bind "ctrl-s:execute-silent(for id in {+1}; do todo edit --due ${SATURDAY} \"\$id\"; done)+${RELOAD}" \
+        --bind "ctrl-u:execute-silent(for id in {+1}; do todo edit --due ${SUNDAY} \"\$id\"; done)+${RELOAD}" \
+        --bind "ctrl-o:execute-silent(for id in {+1}; do todo edit --due ${MONDAY} \"\$id\"; done)+${RELOAD}" \
+        --bind "ctrl-f:execute-silent(for id in {+1}; do todo edit --due ${TODAY_AFTERNOON} \"\$id\"; done)+${RELOAD}" \
+        --bind "ctrl-e:execute-silent(for id in {+1}; do todo edit --due ${TODAY_EVENING} \"\$id\"; done)+${RELOAD}"
