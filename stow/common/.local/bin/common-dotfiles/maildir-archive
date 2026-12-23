@@ -11,10 +11,10 @@ import pytz
 
 logger = logging.getLogger("maildir-archive")
 logger.propagate = False
-logger.setLevel(logging.WARNING)
+logger.setLevel(logging.INFO)
 
 syserr_handler = logging.StreamHandler(stream=sys.stderr)
-syserr_handler.setLevel(logging.WARNING)
+syserr_handler.setLevel(logging.INFO)
 syserr_handler.setFormatter(
     logging.Formatter("maildir-archive: %(levelname)s: %(message)s")
 )
@@ -51,10 +51,12 @@ for key, message in src_mailbox.iteritems():
         if date < age_limit:
             dest_mailbox = Maildir(args.dest_mailbox_path)
             dest_mailbox.add(message)
+            logger.info("Message added to target mailbox.")
             counter = counter + 1
 
             if args.remove_from_src_mailbox:
                 src_mailbox.remove(key)
+                logger.info("Message removed from source mailbox.")
 
             dest_mailbox.close()
     else:
